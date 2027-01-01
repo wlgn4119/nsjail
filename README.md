@@ -1,16 +1,14 @@
 # ProtoJSON namespace policy validation evidence
 
-This branch contains supporting evidence for the JSON-only policy patch. It is separate from the upstream PR branch.
+**The default (old) mount path passed for both baseline and patched configs, including the full normal shell workload. The experimental new mount path fails for both before the workload starts.**
 
-**Policy checks passed; full default-configuration compatibility remains unverified because both baseline and patched configurations failed.**
-
-- [Detailed report and raw-log links](validation/VALIDATION.md)
+- [Validation report](validation/VALIDATION.md)
 - [Reproduction instructions and evidence map](validation/README.md)
 - [Runner](validation/run.sh), [policy harness](validation/validate_policy.c), [normal workload](validation/normal-workload.sh)
-- [Raw policy output](validation/results/run-20270101T141516Z-YUFTF9/policy.stdout.txt)
-- [Full configuration result table](validation/results/run-20270101T141516Z-YUFTF9/results.tsv)
-- [Downloadable original bundle](nsjail-validation.zip)
+- [Raw policy output](validation/results/run-20270101T144308Z-MlZ8xR/policy.stdout.txt)
+- [Full configuration results](validation/results/run-20270101T144308Z-MlZ8xR/results.tsv)
+- [Downloadable ZIP](nsjail-validation.zip)
 
-The validation folder preserves the original local bundle, including its pre-publication PR draft and instructions. Those historical files do not indicate the publication status of this branch. The actual PR body links to this published evidence.
+The validation folder preserves prior runs and local PR draft text for audit. The current run and report identify which evidence supersedes those files.
 
-ZIP SHA256: f19f2a4e02e989edbd0e214890bb0be26813c42f77f9c4913da927cd992c31c0.
+ZIP SHA256: 40730c2df392d5a52951d9ed6a6b415e93f7f6cf1c240dd046f66f530f2d20d3.

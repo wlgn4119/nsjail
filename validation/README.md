@@ -38,7 +38,7 @@ Exit zero means every scheduled check passed. A nonzero exit is intentional when
 | Exact default config, both mount APIs, EOF and ordinary workload | `run.sh`, `normal-workload.sh` | `results.tsv`, `baseline-*` and `patched-*` command/stdout/stderr/exitcode files |
 | Explicit executable/argument overrides for diagnosis | `run.sh` | `*-diagnostic_true.*`, `*-diagnostic_bash.*` |
 
-Policy input text is regenerated from JSON with LF line endings, matching nsjail's joining of `seccompString` entries. Synthetic namespace-policy cases are not executed as live system calls. The ordinary-workload test requires both its Python and shell completion markers as well as exit zero.
+Policy input text is regenerated from JSON with LF line endings, matching nsjail's joining of `seccompString` entries. Synthetic namespace-policy cases are not executed as live system calls. The ordinary-workload test requires both its Python and shell completion markers as well as exit zero. Child stdout/stderr are captured through pipes because the JSON sets `rlimitFsize` to zero; result files are written by the parent after child exit.
 
 Architecture compilation is not runtime testing. The filter differential covers syscall numbers 0–1023 and ten argument-0 values on x86_64; it is sampled coverage. The live filter smoke tests only the patched filter in a short-lived child. Diagnostic executable overrides are not exact-default configuration passes.
 

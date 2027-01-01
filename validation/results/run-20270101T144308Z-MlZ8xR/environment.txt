@@ -1,0 +1,20 @@
+2027-01-01T14:43:09Z
+Linux DESKTOP-0B10635 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+uid=1000(user) gid=1000(user) groups=1000(user),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),1002(docker)
+glibc 2.39
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+libprotoc 3.21.12
+3.21.12
+3.7.0
+914c97676308126f012634b41340ab0660d480c71f8f703d9a9be210bfa66c69  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/kafel-source.tar
+ae3fff11c85858656c12c46acd1298a4f2f21d854afd89f5fc67de03a5436435  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/nsjail-baseline.tar
+70f2f5762d0f38abff8298b73bca2c84e94454dc943deca3baf9de785019d227  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/baseline.json
+5d8ea1236c6c4c50903b0574fbd830f3f0b1b875a0cd14d9e9ff040c75e894ee  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/patched.json
+1d8bbc8798370640a192a0e55e7d324c256e9bb65a24256556658af954954700  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/validate_policy.c
+82418d8052d9870a0de176507ec5c2bb514d493a81287e6afb399fad040e8dcd  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/normal-workload.sh
+312e097d46adf08382a902f583854bc63d26944475ef5450866f4446000d63f5  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/run.sh
+6e0d49af9a4aea6973ff8d8eba9c1df8d4db62edfdc0597155965865efc66879  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/nsjail-json-seccomp.patch

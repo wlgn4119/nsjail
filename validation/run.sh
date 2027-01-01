@@ -93,7 +93,22 @@ run_case() {
   printf '%q ' "${cmd[@]}" >> "$result/$name.command.txt"
   printf '< %q\n' "$stdin_file" >> "$result/$name.command.txt"
   set +e
-  timeout --kill-after=2s 20s "${cmd[@]}" < "$stdin_file" > "$result/$name.stdout.txt" 2> "$result/$name.stderr.txt"
+  python3 - "$result/$name" "$stdin_file" timeout --kill-after=2s 20s "${cmd[@]}" <<'PY'
+import pathlib, subprocess, sys
+prefix, input_path = sys.argv[1:3]
+try:
+    with open(input_path, 'rb') as source:
+        result = subprocess.run(sys.argv[3:], stdin=source, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, timeout=30)
+    rc = result.returncode
+    out, err = result.stdout, result.stderr
+except subprocess.TimeoutExpired as exc:
+    rc = 124
+    out, err = exc.stdout or b'', exc.stderr or b''
+pathlib.Path(prefix + '.stdout.txt').write_bytes(out)
+pathlib.Path(prefix + '.stderr.txt').write_bytes(err)
+raise SystemExit(rc if rc >= 0 else 128 - rc)
+PY
   rc=$?
   set -e
   marker=not_required

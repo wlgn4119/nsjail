@@ -1,0 +1,1 @@
+timeout --kill-after=2s 60s /tmp/nsjail-validation.Xif1BH/validate_policy /tmp/nsjail-validation.Xif1BH/inputs/policy-before.txt /tmp/nsjail-validation.Xif1BH/inputs/policy-after.txt 

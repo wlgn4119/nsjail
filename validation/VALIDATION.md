@@ -1,40 +1,39 @@
 # nsjail JSON policy validation
 
-**Policy checks passed. Full default-configuration compatibility remains unverified: baseline and patched both failed. Keep the PR as a draft.**
+**The default (old) mount path passed for both baseline and patched configs, including the full normal shell workload. The experimental new mount path fails for both before the workload starts.**
 
-Baseline: d86985bdfbf28669d56418ca09d99d994df70885. Kafel: df38168919485d6dbc51cf69f440f08ef72d7fc8. Environment: x86_64 Ubuntu 24.04 WSL2, kernel 6.6.87.2-microsoft-standard-WSL2, glibc 2.39, GCC 13.
+Baseline: `d86985bdfbf28669d56418ca09d99d994df70885`. Pinned Kafel: `df38168919485d6dbc51cf69f440f08ef72d7fc8`. Environment: x86_64 Ubuntu 24.04 WSL2, kernel 6.6.87.2-microsoft-standard-WSL2, glibc 2.39, GCC 13.
 
-Only configs/bash-with-fake-geteuid.json changes: 7 insertions, 1 deletion, all in seccompString. No unrelated upstream code/configuration fields changed. git diff --check passed.
+Only `configs/bash-with-fake-geteuid.json` is modified in the source checkout: 7 insertions, 1 deletion in `seccompString`. `git diff --check` passes.
 
 ## Code and actual evidence
 
-- [Instructions](README.md), [runner](run.sh), [policy harness](validate_policy.c), [normal workload](normal-workload.sh).
-- [Raw policy output](results/run-20270101T141516Z-YUFTF9/policy.stdout.txt), [policy exit code](results/run-20270101T141516Z-YUFTF9/policy.exitcode).
-- [Integration results](results/run-20270101T141516Z-YUFTF9/results.tsv), [environment and input hashes](results/run-20270101T141516Z-YUFTF9/environment.txt).
+- [Instructions and evidence map](README.md), [runner](run.sh), [policy harness](validate_policy.c), [normal workload](normal-workload.sh).
+- [Raw policy output](results/run-20270101T144308Z-MlZ8xR/policy.stdout.txt), [policy exit code](results/run-20270101T144308Z-MlZ8xR/policy.exitcode).
+- [Integration result table](results/run-20270101T144308Z-MlZ8xR/results.tsv), [environment and input hashes](results/run-20270101T144308Z-MlZ8xR/environment.txt).
+- Each run row has exact command, stdout, stderr and exit-code files in that directory.
 
-Each case has its exact command, separate stdout/stderr, and exit code alongside results.tsv. The bundled runner was executed and exited 1 (ten failed integration/diagnostic cases). The policy harness exited 0. No transcribed summary is used as raw evidence.
+## Results
 
-| Check | Observed result |
+| Check | Result |
 |---|---|
-| JSON syntax, unchanged non-policy fields, patch apply/reverse byte equality | PASS |
-| Exact pinned nsjail/Kafel build | PASS |
-| Baseline/patched compile: AArch64, x86_64, RISC-V64, M68K | PASS |
-| Compile: ARM, i386, MIPS, MIPS64 | Both fail; baseline undefined io_uring_setup, patched undefined clone3 |
-| Synthetic x86_64 filter comparison: 1,024 syscall numbers x 10 argument-0 values | 10,240 PASS |
-| Patched-filter child: fork/wait, pthread_create/join, ordinary posix_spawn, shell exit | PASS |
-| Exact config, old mount API, EOF/workload, both variants | 4 failures, exit 139/SIGSEGV |
-| Exact config, new mount API, EOF/workload, both variants | 4 failures, exit 255 |
-| Diagnostic /bin/true override, old API, both variants | 2 PASS, exit 0 |
-| Diagnostic /bin/bash -s override, old API, both variants | 2 failures, exit 1, no completion markers |
+| JSON parse, unchanged non-policy fields, patch apply/reverse byte equality | PASS |
+| Pinned nsjail and Kafel build | PASS |
+| Both filters compile: AArch64, x86_64, RISC-V64, M68K | PASS |
+| Both filters compile: ARM, i386, MIPS, MIPS64 | Both fail as baseline already references unsupported `io_uring_setup`; patched also references unavailable `clone3` |
+| Synthetic x86_64 filter comparison (1,024 syscall numbers × 10 argument-0 variants) | 10,240 PASS |
+| Patched filter normal smoke in isolated child: fork/wait, pthread, posix_spawn, shell | PASS |
+| **Exact default config, old mount API, EOF startup and normal workload, baseline and patched** | **All four PASS, exit 0** |
+| Exact config, experimental new mount API, EOF and workload, baseline and patched | Four failures, exit 255 before exec |
 
-New-mount logs explicitly show open_tree('.dyn.1') failing with EINVAL while preparing mandatory /etc/resolv.conf, followed by a child error before execution: [baseline stderr](results/run-20270101T141516Z-YUFTF9/baseline-new-normal_workload.stderr.txt), [patched stderr](results/run-20270101T141516Z-YUFTF9/patched-new-normal_workload.stderr.txt).
+The normal workload printed `SHELL_STARTED`, `PYTHON_THREAD_FORK_POSIX_SPAWN_PASS`, and `FULL_CONFIG_WORKLOAD_PASS` for both variants. See [baseline stdout](results/run-20270101T144308Z-MlZ8xR/baseline-old-normal_workload.stdout.txt) and [patched stdout](results/run-20270101T144308Z-MlZ8xR/patched-old-normal_workload.stdout.txt). The full normal bash startup used the JSON config's configured `/bin/bash -i` and its configured namespaces, mounts, limits, and seccomp policy; only stdin was supplied as a finite script.
 
-Old-mount logs show SIGSEGV after optional mount/symlink warnings, without establishing cause or exact execution stage: [baseline stderr](results/run-20270101T141516Z-YUFTF9/baseline-old-normal_workload.stderr.txt), [patched stderr](results/run-20270101T141516Z-YUFTF9/patched-old-normal_workload.stderr.txt). Matching failures do not prove absence of regression. Diagnostic overrides cannot substitute for default-config success.
+For the experimental new mount API, both stderr logs show `open_tree('.dyn.1'): Invalid argument` while attaching mandatory `/etc/resolv.conf`, then `Failed to build mount tree` and child launch failure: [baseline](results/run-20270101T144308Z-MlZ8xR/baseline-new-normal_workload.stderr.txt), [patched](results/run-20270101T144308Z-MlZ8xR/patched-new-normal_workload.stderr.txt). That happens before exec and is shared by unmodified baseline and patch. This WSL run does not establish whether that API works on other Linux hosts.
 
-Three independent agents reviewed scope, policy, compatibility and failure propagation, with exchanged critiques. Review caught a baseline export newline mismatch; final bundled baseline uses archive bytes, and executed byte-equality checks passed. Policy strings are separately generated with LF.
+## Corrected earlier test artifact
 
-Coverage is sampled, not exhaustive. Other architectures were compiled, not executed. Synthetic namespace-denial cases were not executed as live denial tests; full configuration testing performs its ordinary namespace setup. Live filter smoke tests only the patched filter.
+The previous full-config runner redirected jail stdout/stderr straight to regular files. This JSON sets `rlimitFsize` to 0; the system-call trace showed the child log write failing with `EFBIG`, `SIGXFSZ`, followed by the bash failure loop. The prior SIGSEGV classification was therefore an artifact of how the harness captured output, not a result from a valid normal I/O setup. The included runner now captures output through pipes and writes evidence files after each process exits. The pipe-based rerun is the result reported above.
 
-Legitimate nested user/network namespaces and clone3-only features are restricted. ENOSYS supports callers implementing fallback, not every clone3 use. keepCaps:true retains permitted capabilities; this patch does not establish complete network isolation.
+Three independent reviews had verified scope, policy, compatibility, and the original harness's failure propagation. The additional system-call trace exposed the regular-file capture issue; the harness and evidence were updated and rerun. Earlier runs remain in `prior-full-config-run/` for audit, but are superseded by this pipe-captured run.
 
-Successful baseline and patched default-configuration runs on a suitable Linux host, and an explanation or resolution of these failures, remain necessary before declaring full validation. No unrelated source or configuration was changed to manufacture a pass.
+Runtime coverage is x86_64 only. Synthetic filter comparisons are sampled, not exhaustive. Other architecture targets were compiled, not executed. Existing capabilities remain (`keepCaps: true`); the patch does not claim general network isolation. Nested namespace use and clone3-only calls may be affected.

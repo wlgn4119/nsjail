@@ -1,0 +1,42 @@
+JSON parse and unchanged non-policy fields: PASS
+Patch apply/reverse and byte equality: PASS
+architecture ARM
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 10:1: Undefined identifier `clone3'
+baseline=FAIL patched=FAIL
+architecture AARCH64
+baseline=PASS patched=PASS
+architecture X86
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 10:1: Undefined identifier `clone3'
+baseline=FAIL patched=FAIL
+architecture X86_64
+baseline=PASS patched=PASS
+architecture MIPS
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 10:1: Undefined identifier `clone3'
+baseline=FAIL patched=FAIL
+architecture MIPS64
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 10:1: Undefined identifier `clone3'
+baseline=FAIL patched=FAIL
+architecture RISCV64
+baseline=PASS patched=PASS
+architecture M68K
+baseline=PASS patched=PASS
+x86_64 compiled-filter differential checks: 10240 PASS
+installed-filter fork/pthread/posix_spawn/shell smoke: PASS
+baseline	old	upstream_eof	0	not_required
+baseline	old	normal_workload	0	PASS
+baseline	new	upstream_eof	255	not_required
+baseline	new	normal_workload	255	FAIL
+baseline	old	diagnostic_true	0	not_required
+baseline	old	diagnostic_bash	0	PASS
+patched	old	upstream_eof	0	not_required
+patched	old	normal_workload	0	PASS
+patched	new	upstream_eof	255	not_required
+patched	new	normal_workload	255	FAIL
+patched	old	diagnostic_true	0	not_required
+patched	old	diagnostic_bash	0	PASS
+failed_checks=4
+Results: /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/outputs/nsjail-validation/results/run-20270101T144308Z-MlZ8xR

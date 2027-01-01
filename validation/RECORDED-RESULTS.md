@@ -1,7 +1,7 @@
 # Recorded execution
 
-Selected fresh run: results/run-20270101T141516Z-YUFTF9/.
+Selected run: `results/run-20270101T144308Z-MlZ8xR/`, from the included pipe-capturing runner.
 
-Build and policy harness exit 0; 10,240 synthetic checks and patched-filter normal smoke pass. Exact default config has eight failures: four exit 139 (old API), four exit 255 (new API). Diagnostic /bin/true exits 0 twice; /bin/bash -s exits 1 twice. Runner exits 1 with failed_checks=10.
+The exact default config with the old mount API passed for baseline and patched in both EOF and normal workload cases (all exit 0, both workload completion markers present). The experimental new API failed four cases before execution at mandatory `/etc/resolv.conf` `open_tree` with EINVAL. Policy harness exit 0; 10,240 synthetic checks and patched-filter normal smoke pass. Overall runner exit 1 because new API cases fail.
 
-See VALIDATION.md for interpretation and direct evidence links. No full-configuration compatibility claim is supported. Earlier full-config raw logs are preserved separately in prior-full-config-run/.
+The previous failure was caused by harness stdout/stderr redirected to regular files under `rlimitFsize=0`; the system call trace recorded EFBIG/SIGXFSZ. Current runner uses pipes. The report links the raw evidence.
