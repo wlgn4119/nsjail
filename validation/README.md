@@ -49,4 +49,4 @@ Architecture compilation is not runtime testing. The filter differential covers 
 
 The `results/` directory contains fresh captures from this bundled runner. See `RECORDED-RESULTS.md` for the selected run and exact classifications. The old-mount default config passes on baseline and patched; the experimental new-mount path fails on both before exec. `SHA256SUMS` covers all bundled files except itself; it is generated after capturing results. Check it with `sha256sum -c SHA256SUMS` before a new run.
 
-The archive and PR text are local deliverables, not public uploads. Upload the archive to the PR discussion and replace the attachment label in the draft with the actual resulting link. Do not claim a public verification link exists before upload.
+The results and source bundle are published as supporting evidence for [PR #536](https://github.com/google/nsjail/pull/536). The PR changes only the nsjail JSON; this evidence branch carries the reproduction code and logs.
