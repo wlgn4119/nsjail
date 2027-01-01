@@ -1,0 +1,26 @@
+[I][2027-01-01T23:16:25+0900] Mode: STANDALONE_ONCE
+[I][2027-01-01T23:16:25+0900] Jail parameters: hostname:'JAILED-BASH', chroot:'', process:'/bin/bash', bind:[127.0.0.1]:31337, max_conns:0, max_conns_per_ip:10, time_limit:100, daemonize:false, clone_newnet:true, clone_newuser:true, clone_newns:true, clone_newpid:true, clone_newipc:true, clone_newuts:true, cgroupv2:false, keep_caps:true, disable_no_new_privs:false, max_cpus:1, use_core_scheduling:false, memory_deny_write_execute:false
+[I][2027-01-01T23:16:25+0900] Mount: '/lib' -> '/lib' type:'' options:''
+[I][2027-01-01T23:16:25+0900] Mount: '/bin' -> '/bin' type:'' options:''
+[I][2027-01-01T23:16:25+0900] Mount: '/sbin' -> '/sbin' type:'' options:''
+[I][2027-01-01T23:16:25+0900] Mount: '/usr' -> '/usr' type:'' options:''
+[I][2027-01-01T23:16:25+0900] Mount: '/lib64' -> '/lib64' type:'' options:'' mandatory:false
+[I][2027-01-01T23:16:25+0900] Mount: '/lib32' -> '/lib32' type:'' options:'' mandatory:false
+[I][2027-01-01T23:16:25+0900] Mount: '/tmp' type:'tmpfs' options:''
+[I][2027-01-01T23:16:25+0900] Mount: '/dev/null' -> '/dev/null' type:'' options:''
+[I][2027-01-01T23:16:25+0900] Mount: '/proc' type:'proc' options:''
+[I][2027-01-01T23:16:25+0900] Mount: '/etc/resolv.conf' type:'' options:'' src_content_len:19
+[I][2027-01-01T23:16:25+0900] Mount: '/DYNAMIC_FILE' type:'' options:'' src_content_len:33
+[I][2027-01-01T23:16:25+0900] Mount: '/nonexistent_777' -> '/nonexistent_777' type:'' options:'' mandatory:false
+[I][2027-01-01T23:16:25+0900] Symlink: '/proc/self/fd' -> '/dev/fd' type:'' options:'' symlink:true
+[I][2027-01-01T23:16:25+0900] Symlink: '/some/unimportant/target' -> '/proc/no/symlinks/can/be/created/in/proc' type:'' options:'' mandatory:false symlink:true
+[I][2027-01-01T23:16:25+0900] Uid map: inside_uid:0 outside_uid:1000 count:1 newuidmap:false
+[I][2027-01-01T23:16:25+0900] Gid map: inside_gid:0 outside_gid:1000 count:1 newgidmap:false
+[I][2027-01-01T23:16:25+0900] nstun initialized successfully, tap_fd=6
+[W][2027-01-01T23:16:25+0900][1] mountDynamicContentAt():291 open_tree('.dyn.1'): Invalid argument
+[E][2027-01-01T23:16:25+0900][1] buildMountTree():732 Failed to mount mandatory point: '/etc/resolv.conf'
+[E][2027-01-01T23:16:25+0900][1] initCloneNs():487 Failed to build mount tree
+[F][2027-01-01T23:16:25+0900][1] runChild():561 Launching child process failed
+[W][2027-01-01T23:16:25+0900][746] runChild():581 Received error message from the child process before it has been executed
+[E][2027-01-01T23:16:25+0900][746] standaloneMode():307 Couldn't launch the child process
+[I][2027-01-01T23:16:25+0900] pid=747 ([STANDALONE MODE]) exited with status: 255, (PIDs left: 0)

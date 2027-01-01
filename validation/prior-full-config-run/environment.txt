@@ -1,0 +1,13 @@
+2027-01-01T14:08:44Z
+Linux DESKTOP-0B10635 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+uid=1000(user) gid=1000(user) groups=1000(user),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),1002(docker)
+glibc 2.39
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+libprotoc 3.21.12
+3.21.12
+3.7.0
+70f2f5762d0f38abff8298b73bca2c84e94454dc943deca3baf9de785019d227  /tmp/nsjail-config-validation.fT2Bvi/inputs/baseline.json
+5d8ea1236c6c4c50903b0574fbd830f3f0b1b875a0cd14d9e9ff040c75e894ee  /tmp/nsjail-config-validation.fT2Bvi/inputs/patched.json
+82418d8052d9870a0de176507ec5c2bb514d493a81287e6afb399fad040e8dcd  /tmp/nsjail-config-validation.fT2Bvi/inputs/workload.sh
+ae3fff11c85858656c12c46acd1298a4f2f21d854afd89f5fc67de03a5436435  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/work/nsjail-baseline.tar
+914c97676308126f012634b41340ab0660d480c71f8f703d9a9be210bfa66c69  /mnt/c/Users/user/Documents/Codex/2027-01-01/gpt-6-astra-high-https-github/work/kafel-source.tar

@@ -1,0 +1,1 @@
+gcc -O2 -Wall -Wextra -pthread -Ikafel/include -Ikafel/test/runner /tmp/nsjail-validation.iiSSqX/validate_policy.c kafel/test/runner/interpreter.c kafel/libkafel.a -o /tmp/nsjail-validation.iiSSqX/validate_policy 

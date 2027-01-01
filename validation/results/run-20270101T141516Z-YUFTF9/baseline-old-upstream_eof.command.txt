@@ -1,0 +1,1 @@
+timeout --kill-after=2s 20s ./nsjail --config /tmp/nsjail-validation.iiSSqX/inputs/baseline.json --experimental_mnt old -q -t 1 < /dev/null

@@ -1,0 +1,9 @@
+variant	mount_api	case	exit_code	marker
+baseline	old	upstream_eof	139	not_required
+baseline	old	normal_workload	139	FAIL
+baseline	new	upstream_eof	255	not_required
+baseline	new	normal_workload	255	FAIL
+patched	old	upstream_eof	139	not_required
+patched	old	normal_workload	139	FAIL
+patched	new	upstream_eof	255	not_required
+patched	new	normal_workload	255	FAIL

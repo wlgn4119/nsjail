@@ -1,0 +1,1 @@
+timeout --kill-after=2s 20s ./nsjail --config /tmp/nsjail-validation.iiSSqX/inputs/patched.json --experimental_mnt old --exec_file /bin/bash -- /bin/bash -s < /tmp/nsjail-validation.iiSSqX/inputs/normal-workload.sh

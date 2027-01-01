@@ -1,0 +1,1 @@
+timeout --kill-after=2s 20s ./nsjail --config /tmp/nsjail-config-validation.fT2Bvi/inputs/baseline.json --experimental_mnt new < /tmp/nsjail-config-validation.fT2Bvi/inputs/workload.sh
