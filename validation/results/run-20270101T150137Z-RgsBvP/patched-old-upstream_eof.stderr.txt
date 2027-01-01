@@ -1,0 +1,7 @@
+[W][2027-01-02T00:03:22+0900][1] prepareMountPoint():144 open(''/nonexistent_777'', O_PATH | O_CLOEXEC) for bind source: No such file or directory
+[W][2027-01-02T00:03:22+0900][1] mountSinglePoint():487 mount('/nonexistent_777' -> '/run/user/1000/nsjail/root//nonexistent_777'): No such file or directory
+[W][2027-01-02T00:03:22+0900][1] openParentAtNoFollow():300 mkdirat(6, 'no') while resolving '/proc/no/symlinks/can/be/created/in/proc': No such file or directory
+[W][2027-01-02T00:03:22+0900][1] mountSinglePoint():425 Failed to resolve mount destination parents for '/proc/no/symlinks/can/be/created/in/proc'
+sh: cannot set terminal process group (-1): Inappropriate ioctl for device
+sh: no job control in this shell
+[JAILED-BASH:15:03:22:sh-5.2.21:/tmp]# exit

@@ -1,0 +1,1 @@
+timeout --kill-after=2s 30s /tmp/nsjail-validation.LUGhGM/clone3_arch_test /tmp/nsjail-validation.LUGhGM/inputs/clone3-policy.txt 

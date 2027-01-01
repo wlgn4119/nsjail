@@ -31,7 +31,7 @@ tar -xf "$bundle/nsjail-baseline.tar" -C "$task_dir/source"
 tar -xf "$bundle/kafel-source.tar" -C "$task_dir/source/kafel"
 cmp "$task_dir/source/configs/bash-with-fake-geteuid.json" "$bundle/baseline.json"
 cp "$bundle/baseline.json" "$bundle/patched.json" "$bundle/normal-workload.sh" "$task_dir/inputs/"
-cp "$bundle/validate_policy.c" "$task_dir/"
+cp "$bundle/validate_policy.c" "$bundle/clone3_arch_test.c" "$task_dir/"
 python3 - "$task_dir/inputs" <<'PY'
 import json, pathlib, sys
 p = pathlib.Path(sys.argv[1])
@@ -40,6 +40,8 @@ a = json.loads((p/'patched.json').read_text())
 assert {k:v for k,v in b.items() if k != 'seccompString'} == {k:v for k,v in a.items() if k != 'seccompString'}
 for name, config in [('before',b),('after',a)]:
     (p/f'policy-{name}.txt').write_bytes(('\n'.join(config['seccompString'])+'\n').encode())
+clone = [x.strip().rstrip(',') for x in a['seccompString'] if x.strip().startswith('clone3 ON ') or x.strip().startswith('SYSCALL[')]
+(p/'clone3-policy.txt').write_text('ERRNO(38) { '+ ', '.join(clone) + ' } DEFAULT ALLOW\n')
 print('JSON parse and unchanged non-policy fields: PASS')
 PY
 cd "$task_dir/source"
@@ -75,7 +77,26 @@ policy_rc=$?
 set -e
 printf '%s\n' "$policy_rc" > "$result/policy.exitcode"
 cat "$result/policy.stdout.txt"
+clone_compile=(gcc -O2 -Wall -Wextra -Ikafel/include -Ikafel/test/runner "$task_dir/clone3_arch_test.c" kafel/test/runner/interpreter.c kafel/libkafel.a -o "$task_dir/clone3_arch_test")
+printf '%q ' "${clone_compile[@]}" > "$result/clone3-build.command.txt"
+printf '\n' >> "$result/clone3-build.command.txt"
+set +e
+"${clone_compile[@]}" > "$result/clone3-build.stdout.txt" 2> "$result/clone3-build.stderr.txt"
+clone_build_rc=$?
+set -e
+printf '%s\n' "$clone_build_rc" > "$result/clone3-build.exitcode"
+[[ $clone_build_rc -eq 0 ]] || exit 2
+clone_cmd=(timeout --kill-after=2s 30s "$task_dir/clone3_arch_test" "$task_dir/inputs/clone3-policy.txt")
+printf '%q ' "${clone_cmd[@]}" > "$result/clone3.command.txt"
+printf '\n' >> "$result/clone3.command.txt"
+set +e
+"${clone_cmd[@]}" > "$result/clone3.stdout.txt" 2> "$result/clone3.stderr.txt"
+clone_rc=$?
+set -e
+printf '%s\n' "$clone_rc" > "$result/clone3.exitcode"
+cat "$result/clone3.stdout.txt"
 failures=0
+[[ $clone_rc -eq 0 ]] || failures=$((failures+1))
 [[ $policy_rc -eq 0 ]] || failures=$((failures+1))
 printf 'variant\tmount_api\tcase\texit_code\tmarker\n' > "$result/results.tsv"
 run_case() {

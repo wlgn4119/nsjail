@@ -1,0 +1,1 @@
+timeout --kill-after=2s 30s /tmp/nsjail-validation.UMiDE3/clone3_arch_test /tmp/nsjail-validation.UMiDE3/inputs/clone3-policy.txt 

@@ -1,0 +1,2 @@
+error: patch failed: configs/bash-with-fake-geteuid.json:169
+error: configs/bash-with-fake-geteuid.json: patch does not apply

@@ -1,0 +1,1 @@
+timeout --kill-after=2s 60s /tmp/nsjail-validation.LUGhGM/validate_policy /tmp/nsjail-validation.LUGhGM/inputs/policy-before.txt /tmp/nsjail-validation.LUGhGM/inputs/policy-after.txt 

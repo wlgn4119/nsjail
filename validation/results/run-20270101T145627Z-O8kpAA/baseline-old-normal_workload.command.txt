@@ -1,0 +1,1 @@
+timeout --kill-after=2s 20s ./nsjail --config /tmp/nsjail-validation.UMiDE3/inputs/baseline.json --experimental_mnt old < /tmp/nsjail-validation.UMiDE3/inputs/normal-workload.sh

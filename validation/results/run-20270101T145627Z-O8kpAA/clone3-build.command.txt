@@ -1,0 +1,1 @@
+gcc -O2 -Wall -Wextra -Ikafel/include -Ikafel/test/runner /tmp/nsjail-validation.UMiDE3/clone3_arch_test.c kafel/test/runner/interpreter.c kafel/libkafel.a -o /tmp/nsjail-validation.UMiDE3/clone3_arch_test 

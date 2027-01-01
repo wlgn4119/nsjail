@@ -1,0 +1,26 @@
+architecture ARM
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 14:1: Undefined identifier `io_uring_setup'
+baseline=FAIL patched=FAIL
+architecture AARCH64
+baseline=PASS patched=PASS
+architecture X86
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 14:1: Undefined identifier `io_uring_setup'
+baseline=FAIL patched=FAIL
+architecture X86_64
+baseline=PASS patched=PASS
+architecture MIPS
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 14:1: Undefined identifier `io_uring_setup'
+baseline=FAIL patched=FAIL
+architecture MIPS64
+  compiler: 5:1: Undefined identifier `io_uring_setup'
+  compiler: 14:1: Undefined identifier `io_uring_setup'
+baseline=FAIL patched=FAIL
+architecture RISCV64
+baseline=PASS patched=PASS
+architecture M68K
+baseline=PASS patched=PASS
+x86_64 compiled-filter differential checks: 10240 PASS
+installed-filter fork/pthread/posix_spawn/shell smoke: PASS

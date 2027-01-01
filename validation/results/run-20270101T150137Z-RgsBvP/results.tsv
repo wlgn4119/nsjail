@@ -1,0 +1,13 @@
+variant	mount_api	case	exit_code	marker
+baseline	old	upstream_eof	0	not_required
+baseline	old	normal_workload	0	PASS
+baseline	new	upstream_eof	255	not_required
+baseline	new	normal_workload	255	FAIL
+baseline	old	diagnostic_true	0	not_required
+baseline	old	diagnostic_bash	0	PASS
+patched	old	upstream_eof	0	not_required
+patched	old	normal_workload	0	PASS
+patched	new	upstream_eof	255	not_required
+patched	new	normal_workload	255	FAIL
+patched	old	diagnostic_true	0	not_required
+patched	old	diagnostic_bash	0	PASS

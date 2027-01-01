@@ -33,6 +33,7 @@ Exit zero means every scheduled check passed. A nonzero exit is intentional when
 |---|---|---|
 | Exact inputs, non-policy equality, patch apply/reverse | `run.sh` | `environment.txt`, `runner.stdout.txt`, `runner.exitcode` |
 | nsjail/Kafel build | `run.sh` | `build.command.txt`, `build.stdout.txt`, `build.stderr.txt`, `build.exitcode`, `binary.sha256` |
+| clone3 all-ABI compile and exact/adjacent syscall decisions | `clone3_arch_test.c` | `clone3.command.txt`, stdout/stderr and exitcode |
 | Policy harness build | `run.sh`, `validate_policy.c` | `policy-build.command.txt`, separate stdout/stderr and exitcode |
 | Eight architecture compile comparison; 10,240 synthetic x86_64 decisions; normal process/thread smoke under the patched filter | `validate_policy.c` | `policy.command.txt`, `policy.stdout.txt`, `policy.stderr.txt`, `policy.exitcode` |
 | Exact default config, both mount APIs, EOF and ordinary workload | `run.sh`, `normal-workload.sh` | `results.tsv`, `baseline-*` and `patched-*` command/stdout/stderr/exitcode files |
@@ -46,6 +47,6 @@ Architecture compilation is not runtime testing. The filter differential covers 
 
 `prior-full-config-run/` preserves the preceding actual full-config run, with eight failures. Its old `build.log` combines stdout/stderr. A separate diagnostic attempt could not find a WSL temporary build directory and executed no tests; it is not counted here. The older hand-transcribed policy summary is deliberately not used as raw evidence.
 
-The `results/` directory contains fresh captures from this bundled runner. See `RECORDED-RESULTS.md` for the selected run and exact classifications. `SHA256SUMS` covers all bundled files except itself; it is generated after capturing results. Check it with `sha256sum -c SHA256SUMS` before a new run.
+The `results/` directory contains fresh captures from this bundled runner. See `RECORDED-RESULTS.md` for the selected run and exact classifications. The old-mount default config passes on baseline and patched; the experimental new-mount path fails on both before exec. `SHA256SUMS` covers all bundled files except itself; it is generated after capturing results. Check it with `sha256sum -c SHA256SUMS` before a new run.
 
 The archive and PR text are local deliverables, not public uploads. Upload the archive to the PR discussion and replace the attachment label in the draft with the actual resulting link. Do not claim a public verification link exists before upload.

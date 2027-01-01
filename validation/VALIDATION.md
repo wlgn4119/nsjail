@@ -1,17 +1,19 @@
 # nsjail JSON policy validation
 
-**The default (old) mount path passed for both baseline and patched configs, including the full normal shell workload. The experimental new mount path fails for both before the workload starts.**
+**The configured default (old) mount path and normal workload pass for both baseline and patched configs. The experimental new mount path fails identically for both before exec. The clone3 rule now compiles and is behaviorally checked across all eight Kafel target ABIs.**
 
-Baseline: `d86985bdfbf28669d56418ca09d99d994df70885`. Pinned Kafel: `df38168919485d6dbc51cf69f440f08ef72d7fc8`. Environment: x86_64 Ubuntu 24.04 WSL2, kernel 6.6.87.2-microsoft-standard-WSL2, glibc 2.39, GCC 13.
+Baseline nsjail: `d86985bdfbf28669d56418ca09d99d994df70885`. Pinned Kafel: `df38168919485d6dbc51cf69f440f08ef72d7fc8`. Host: x86_64 Ubuntu 24.04 WSL2, kernel 6.6.87.2-microsoft-standard-WSL2, glibc 2.39, GCC 13.
 
-Only `configs/bash-with-fake-geteuid.json` is modified in the source checkout: 7 insertions, 1 deletion in `seccompString`. `git diff --check` passes.
+Only `configs/bash-with-fake-geteuid.json` changes in nsjail: 9 added lines and 1 removed line relative to baseline, entirely within `seccompString`. Existing errors for `clone3` on less complete Kafel syscall tables are avoided with arch guards and explicit ABI syscall numbers: 435 for ARM/i386, 4435 for MIPS o32, 5435 for MIPS64 n64. The named syscall is used where pinned Kafel already defines it. The legacy `io_uring_setup` table incompatibility remains the same baseline and patched.
 
 ## Code and actual evidence
 
-- [Instructions and evidence map](README.md), [runner](run.sh), [policy harness](validate_policy.c), [normal workload](normal-workload.sh).
-- [Raw policy output](results/run-20270101T144308Z-MlZ8xR/policy.stdout.txt), [policy exit code](results/run-20270101T144308Z-MlZ8xR/policy.exitcode).
-- [Integration result table](results/run-20270101T144308Z-MlZ8xR/results.tsv), [environment and input hashes](results/run-20270101T144308Z-MlZ8xR/environment.txt).
-- Each run row has exact command, stdout, stderr and exit-code files in that directory.
+- [Instructions and evidence map](README.md), [runner](run.sh), [all-ABI clone3 test](clone3_arch_test.c), [policy harness](validate_policy.c), [normal workload](normal-workload.sh).
+- [Raw ABI-specific clone3 results](results/run-20270101T150137Z-RgsBvP/clone3.stdout.txt), [clone3 test exit code](results/run-20270101T150137Z-RgsBvP/clone3.exitcode).
+- [Raw policy output](results/run-20270101T150137Z-RgsBvP/policy.stdout.txt), [policy exit code](results/run-20270101T150137Z-RgsBvP/policy.exitcode).
+- [Integration result table](results/run-20270101T150137Z-RgsBvP/results.tsv), [environment/input hashes](results/run-20270101T150137Z-RgsBvP/environment.txt).
+
+Each integration row has exact command, stdout, stderr, and exit code files in the same directory. The runner exits 1 because four experimental new-mount cases fail. The architecture-specific clone3 test exits 0.
 
 ## Results
 
@@ -19,21 +21,20 @@ Only `configs/bash-with-fake-geteuid.json` is modified in the source checkout: 7
 |---|---|
 | JSON parse, unchanged non-policy fields, patch apply/reverse byte equality | PASS |
 | Pinned nsjail and Kafel build | PASS |
-| Both filters compile: AArch64, x86_64, RISC-V64, M68K | PASS |
-| Both filters compile: ARM, i386, MIPS, MIPS64 | Both fail as baseline already references unsupported `io_uring_setup`; patched also references unavailable `clone3` |
-| Synthetic x86_64 filter comparison (1,024 syscall numbers × 10 argument-0 variants) | 10,240 PASS |
-| Patched filter normal smoke in isolated child: fork/wait, pthread, posix_spawn, shell | PASS |
-| **Exact default config, old mount API, EOF startup and normal workload, baseline and patched** | **All four PASS, exit 0** |
-| Exact config, experimental new mount API, EOF and workload, baseline and patched | Four failures, exit 255 before exec |
+| Full-policy compilation: AArch64, x86_64, RISC-V64, M68K | Baseline and patched PASS |
+| Full-policy compilation: ARM, i386, MIPS, MIPS64 | Baseline and patched both fail only at existing `io_uring_setup` missing in the pinned syscall tables; no `clone3` identifier errors remain |
+| Guarded `clone3` policy compile and exact decision, all eight Kafel targets | PASS: ARM/x86/AArch64/RISC-V64/M68K NR 435, MIPS o32 NR 4435, MIPS64 NR 5435 return `ERRNO(38)`; each following number is `ALLOW` |
+| Synthetic x86_64 full-filter differential: 1,024 syscall numbers × 10 argument-0 variants | 10,240 PASS |
+| Patched filter smoke: fork/wait, pthread, posix_spawn, shell | PASS |
+| Full default JSON config, old mount API, EOF and normal workload, baseline and patched | **All four PASS, exit 0** |
+| Experimental new mount API, EOF/workload, baseline and patched | Four exit 255 before exec at mandatory `/etc/resolv.conf` setup |
 
-The normal workload printed `SHELL_STARTED`, `PYTHON_THREAD_FORK_POSIX_SPAWN_PASS`, and `FULL_CONFIG_WORKLOAD_PASS` for both variants. See [baseline stdout](results/run-20270101T144308Z-MlZ8xR/baseline-old-normal_workload.stdout.txt) and [patched stdout](results/run-20270101T144308Z-MlZ8xR/patched-old-normal_workload.stdout.txt). The full normal bash startup used the JSON config's configured `/bin/bash -i` and its configured namespaces, mounts, limits, and seccomp policy; only stdin was supplied as a finite script.
+Both ordinary bash runs printed `SHELL_STARTED`, `PYTHON_THREAD_FORK_POSIX_SPAWN_PASS`, and `FULL_CONFIG_WORKLOAD_PASS`: [baseline output](results/run-20270101T150137Z-RgsBvP/baseline-old-normal_workload.stdout.txt), [patched output](results/run-20270101T150137Z-RgsBvP/patched-old-normal_workload.stdout.txt).
 
-For the experimental new mount API, both stderr logs show `open_tree('.dyn.1'): Invalid argument` while attaching mandatory `/etc/resolv.conf`, then `Failed to build mount tree` and child launch failure: [baseline](results/run-20270101T144308Z-MlZ8xR/baseline-new-normal_workload.stderr.txt), [patched](results/run-20270101T144308Z-MlZ8xR/patched-new-normal_workload.stderr.txt). That happens before exec and is shared by unmodified baseline and patch. This WSL run does not establish whether that API works on other Linux hosts.
+New-mount stderr for both variants shows `open_tree('.dyn.1'): Invalid argument`, followed by mount-tree failure for mandatory `/etc/resolv.conf` before exec: [baseline](results/run-20270101T150137Z-RgsBvP/baseline-new-normal_workload.stderr.txt), [patched](results/run-20270101T150137Z-RgsBvP/patched-new-normal_workload.stderr.txt). The cause of this experimental path failure is not established; it also occurs on the unmodified baseline in this WSL2 run. Other Linux hosts were not tested.
 
-## Corrected earlier test artifact
+## Earlier harness correction
 
-The previous full-config runner redirected jail stdout/stderr straight to regular files. This JSON sets `rlimitFsize` to 0; the system-call trace showed the child log write failing with `EFBIG`, `SIGXFSZ`, followed by the bash failure loop. The prior SIGSEGV classification was therefore an artifact of how the harness captured output, not a result from a valid normal I/O setup. The included runner now captures output through pipes and writes evidence files after each process exits. The pipe-based rerun is the result reported above.
+The first full-config runner sent jail stdout/stderr directly to regular files. This config sets `rlimitFsize` to zero, so a traced child log write hit `EFBIG`/`SIGXFSZ` and the bash process failed. The runner now captures child output through pipes and writes result files after exit. Those pipe-captured runs are the results above; earlier attempts are retained in `prior-full-config-run/` as superseded evidence.
 
-Three independent reviews had verified scope, policy, compatibility, and the original harness's failure propagation. The additional system-call trace exposed the regular-file capture issue; the harness and evidence were updated and rerun. Earlier runs remain in `prior-full-config-run/` for audit, but are superseded by this pipe-captured run.
-
-Runtime coverage is x86_64 only. Synthetic filter comparisons are sampled, not exhaustive. Other architecture targets were compiled, not executed. Existing capabilities remain (`keepCaps: true`); the patch does not claim general network isolation. Nested namespace use and clone3-only calls may be affected.
+The clone3 ABI test is generated from the JSON's guarded rule lines and evaluates the exact target number and the following number with Kafel's interpreter. It does not execute clone3 or create namespaces. Runtime validation was x86_64 only. The synthetic full-filter matrix is sampled. Existing capabilities remain; this patch does not claim general network isolation.

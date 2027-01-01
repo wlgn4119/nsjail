@@ -1,0 +1,8 @@
+arm clone3=435 ERRNO(38), adjacent=436 ALLOW PASS
+aarch64 clone3=435 ERRNO(38), adjacent=436 ALLOW PASS
+x86 clone3=435 ERRNO(38), adjacent=436 ALLOW PASS
+x86_64 clone3=435 ERRNO(38), adjacent=436 ALLOW PASS
+mips clone3=4435 ERRNO(38), adjacent=4436 ALLOW PASS
+mips64 clone3=5435 ERRNO(38), adjacent=5436 ALLOW PASS
+riscv64 clone3=435 ERRNO(38), adjacent=436 ALLOW PASS
+m68k clone3=435 ERRNO(38), adjacent=436 ALLOW PASS
